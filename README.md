@@ -160,10 +160,29 @@ sip:1001@127.0.0.1:5062
 
 ## 七、关于图形化界面（协作者）
 
-B 档要求"修改或自己实现图形化交互界面"。建议方向：
+B 档要求"修改或自己实现图形化交互界面"。**课程要求并未强制指定用哪种技术做界面**（Qt、MFC、Python 均可），重点是有"可点击操作的图形化交互界面"。以下是实现方式的选择说明，请协作者据此决定。
 
-- 用 Python（Tkinter / PyQt）+ `subprocess` 调用编译好的 `pjsua.exe`，实现"拨号框 + 呼叫/接听/挂断按钮 + 实时日志显示"。
-- 说明：PyPI 上的 `pjsua2` Python 包已损坏（`pip install pjsua2` 会报 `FileNotFoundError`），**不推荐**直接安装使用；建议通过子进程驱动 `pjsua.exe` 的方式实现界面。
+### 课程讲义（PPT 第 62 页）建议参考的官方样例
+
+PPT 建议"借鉴" PJSIP 官方自带的两个图形界面样例：
+
+- **Simple PJSUA**：更简单，是官方提供的最小图形界面示例，适合入门参考；
+- **Vidgui**：功能完整但复杂，基于 Qt。
+
+> ⚠️ **注意**：Vidgui 和 Simple PJSUA 都是 PJSIP 源码里的 **C/C++ 程序**，依赖 **Qt 或 MFC**，编译它们需要 **Visual Studio + Qt 环境**（配置繁琐，见 PPT 第 64 页的 Vidgui 编译步骤）。
+
+### 实际可选的两条路线（请协作者选择）
+
+| 路线 | 说明 | 环境要求 | 是否推荐 |
+|---|---|---|---|
+| **① Python 驱动 exe（轻量）** | 用 Python（Tkinter / PyQt）+ `subprocess` 调用本项目内置的 `bin/pjsua.exe`，实现"拨号框 + 呼叫/接听/挂断按钮 + 实时日志显示"。功能上对标 Simple PJSUA 要演示的注册、呼叫、接听、挂断。 | 只需 Windows + 任意 Python（3.8+），无需编译 | ⭐ 推荐，最省事 |
+| **② 官方样例改造（C/C++）** | 参考 Simple PJSUA / Vidgui，用 Qt 或 MFC 直接调 PJSIP 库写界面。 | 需 Visual Studio + Qt + 重新编译 PJSIP 库 | 成色更高，但环境复杂、易踩坑 |
+
+### 重要提示
+
+- 课程要求里，图形界面**用什么技术实现不影响得分**，关键是有图形化交互界面；所以**优先推荐路线 ①**（Python 驱动 exe），最快最稳。
+- PyPI 上的 `pjsua2` Python 包已损坏（`pip install pjsua2` 会报 `FileNotFoundError`），**不要**直接安装使用；应通过子进程驱动 `pjsua.exe` 实现界面。
+- 若协作者能力强、时间充裕，可再升级到路线 ②（Qt + PJSIP 库直连），成色更好，向 PPT 推荐的 Vidgui 做法靠拢。
 
 ---
 
