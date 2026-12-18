@@ -1,0 +1,16 @@
+# 编译产物
+*.o
+*.a
+*.dll
+
+# 忽略通用 exe，但保留预编译的客户端
+*.exe
+!bin/pjsua.exe
+
+# Python
+__pycache__/
+*.pyc
+
+# 系统文件
+Thumbs.db
+.DS_Store
